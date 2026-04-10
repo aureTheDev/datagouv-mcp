@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.4",
+  "name": "datagouv-mcp",
+  "display_name": "data.gouv.fr MCP",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "description": "Search and query French open data from data.gouv.fr: datasets, dataservices, resources, and usage metrics.",
+  "author": {
+    "name": "aureTheDev"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/main.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/main.js"],
+      "env": {
+        "DATAGOUV_API_ENV": "${user_config.datagouv_api_env}"
+      }
+    }
+  },
+  "user_config": {
+    "datagouv_api_env": {
+      "type": "string",
+      "title": "API Environment",
+      "description": "Target environment: \"prod\" (default) or \"demo\" for the preprod instance.",
+      "sensitive": false,
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "search_datasets", "description": "Search for datasets on data.gouv.fr by keywords" },
+    { "name": "search_dataservices", "description": "Search for dataservices (third-party APIs) on data.gouv.fr" },
+    { "name": "get_dataset_info", "description": "Get detailed metadata about a specific dataset" },
+    { "name": "list_dataset_resources", "description": "List all resources (files) in a dataset with their metadata" },
+    { "name": "get_resource_info", "description": "Get detailed information about a specific resource file" },
+    { "name": "query_resource_data", "description": "Query tabular data from a CSV/XLSX resource via the Tabular API" },
+    { "name": "get_dataservice_info", "description": "Get detailed metadata about a specific dataservice" },
+    { "name": "get_dataservice_openapi_spec", "description": "Fetch and summarize the OpenAPI spec for a dataservice" },
+    { "name": "get_metrics", "description": "Get usage metrics (visits, downloads) for a dataset or resource" }
+  ]
+}
